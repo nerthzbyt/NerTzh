@@ -153,7 +153,17 @@ def timeframe_to_bybit_interval(timeframe: str) -> str:
 
 
 def _resolve_capital_inicial(prev_initial: Any, capital_source: str, capital_actual: float) -> float:
+    # Si ya hay un capital_inicial previo del wallet, mantenerlo
     if isinstance(prev_initial, (int, float)) and float(prev_initial) > 0:
+        # Si el previo venía de config (50000) y ahora tenemos wallet, usar wallet real
+        if capital_source == "bybit_wallet_balance":
+            prev_cap = float(prev_initial)
+            # Si la diferencia entre el previo y el real es enorme (>10%),
+            # es que el previo era el configured y no el wallet real
+            if prev_cap > 0 and capital_actual > 0:
+                ratio = capital_actual / prev_cap
+                if ratio > 1.1 or ratio < 0.9:
+                    return float(capital_actual)
         return float(prev_initial)
     if capital_source == "bybit_wallet_balance":
         return float(capital_actual)
