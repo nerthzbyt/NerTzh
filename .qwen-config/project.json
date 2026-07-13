@@ -1,0 +1,19 @@
+{
+  "name": "Metrics Trading System",
+  "qwen": {
+    "enabled": true,
+    "api_key_env": "DASHSCOPE_API_KEY",
+    "models": {
+      "analysis": "qwen3.6-plus",
+      "reasoning": "qwen3-235b-a22b-thinking-2507",
+      "vision": "qwen-vl",
+      "code": "qwen3-max"
+    },
+    "features": [
+      "market_analysis",
+      "trade_reasoning",
+      "documentation",
+      "code_review"
+    ]
+  }
+}
