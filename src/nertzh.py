@@ -16,7 +16,6 @@ from typing import Dict, Any, Optional
 import aiohttp
 import numpy as np
 import uvicorn
-from dotenv import load_dotenv
 from fastapi import FastAPI, Depends, Query
 from fastapi.responses import PlainTextResponse
 from sqlalchemy import create_engine, text
@@ -35,9 +34,6 @@ from utils import (
     calculate_tp_sl,
 )
 from bybit_v5 import BybitV5Client
-
-# Cargar variables desde el archivo .env
-load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", "..", ".env"), override=True)
 
 # Instanciar ConfigSettings
 config = ConfigSettings()

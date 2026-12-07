@@ -5,7 +5,7 @@ from typing import Any, Callable
 
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", ".env"), override=True)
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", ".env"), override=False)
 
 logger = logging.getLogger("NertzMetalEngine")
 
