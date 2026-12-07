@@ -1,4 +1,6 @@
-# NerTzh
+# NERTZ Spot Core
+
+> Bybit Spot research engine · FastAPI · PostgreSQL
 
 NerTzh is an experimental algorithmic trading engine for Bybit spot markets. It ingests live orderbook, ticker, public trade, and candle data, computes liquidity-focused market metrics, persists snapshots to PostgreSQL, and exposes the engine through a FastAPI control and monitoring API.
 
