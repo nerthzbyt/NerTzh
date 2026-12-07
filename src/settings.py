@@ -5,7 +5,7 @@ from typing import Any, Callable
 
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", ".env"), override=True)
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", ".env"), override=False)
 
 logger = logging.getLogger("NertzMetalEngine")
 
@@ -41,7 +41,7 @@ class ConfigSettings:
                 "wss://stream.bybit.com/v5/public/spot",  # Siempre mainnet para streams públicos
             )
             self.LIVE_TRADING_ENABLED = self._get_env_bool(
-                "LIVE_TRADING_ENABLED", default=True
+                "LIVE_TRADING_ENABLED", default=False
             )
             self.BYBIT_WS_PRIVATE_URL = self._get_env(
                 "BYBIT_WS_PRIVATE_URL",

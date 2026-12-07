@@ -1,4 +1,6 @@
-# NerTzh
+# NERTZ Spot Core
+
+> Bybit Spot research engine · FastAPI · PostgreSQL
 
 NerTzh is an experimental algorithmic trading engine for Bybit spot markets. It ingests live orderbook, ticker, public trade, and candle data, computes liquidity-focused market metrics, persists snapshots to PostgreSQL, and exposes the engine through a FastAPI control and monitoring API.
 
@@ -71,7 +73,7 @@ docker run -d --name metrics-pg \
 
 ### 3. Configure environment
 
-Create `.env` in the repository root or export variables in your shell. Note: `src/settings.py` loads `../.env` from `src/`, while `src/nertzh.py` also attempts to load `../../.env`; exported shell variables are the least ambiguous option.
+Create `.env` in the repository root or export variables in your shell. Explicit environment variables take precedence over that file. A parent-directory `.env` is no longer loaded. `LIVE_TRADING_ENABLED` defaults to `false`; opt in only in a separately validated environment.
 
 ```bash
 BYBIT_API_KEY=...
